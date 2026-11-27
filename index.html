@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDE Hackathon — Build & Sell MCP Apps (21-Step Interactive Guide)</title>
+  <style>
+    :root {
+      --bg: #030407;
+      --bg-elevated: #080a0f;
+      --bg-card: #0c0f17;
+      --bg-card-hover: #121724;
+      --border: #192030;
+      --border-strong: #263147;
+      --text: #eef2fa;
+      --text-muted: #8b9bb8;
+      --text-dim: #5a6a87;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-2: #22d3ee;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
+      --radius: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f1f5ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --accent-2: #0891b2;
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      background: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.09), rgba(34, 211, 238, 0.04));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      background: rgba(34, 211, 238, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 62ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-wrap {
+      grid-column: 1 / -1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .card.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge-defence {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .card.completed .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      font-family: var(--mono);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 14, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .modal h2 {
+      font-size: 1.45rem;
+      margin: 8px 0 12px;
+      padding-right: 40px;
+    }
+
+    .section-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .section-box h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+
+    .section-box p, .section-box li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .section-box ul, .section-box ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-box.target-box {
+      border-color: rgba(99, 102, 241, 0.45);
+      background: rgba(99, 102, 241, 0.08);
+    }
+
+    .section-box strong {
+      color: var(--text);
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>CCDV-F Bootcamp Part I · Stockroom FDE Hackathon</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn" href="https://github.com/panaversity/learn-mcp" target="_blank">🔗 Repo</a>
+        <a class="btn btn-primary" href="https://forms.gle/u1m8F7UjDJxk3J9M6" target="_blank">📝 Submit Fork</a>
+        <button class="btn" id="themeBtn" title="Toggle theme">🌓 Theme</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🇵🇰 Pakistan's First FDE Hackathon</div>
+        <h1>Build & Sell MCP Apps — 21-Step Roadmap</h1>
+        <p>
+          Build a multi-tenant, OAuth-secured, AI-native MCP server on Cloudflare Workers + Neon Postgres,
+          and ship interactive React MCP Apps that work inside both <strong>Claude</strong> and <strong>ChatGPT</strong>.
+          Click any step below for its exact goal, architecture, and checklist.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Submission Deadline</div>
+          <div class="stat-value" id="countdown">--d --h --m --s</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Client</div>
+          <div class="stat-value">Stockroom</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-header">
+            <span>Your Progress</span>
+            <span id="progressText">0 / 21 Steps (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search steps, tools, or tech (e.g. pgvector, Better Auth, RLS, Stripe, Durable Objects)..."
+        />
+      </div>
+      <div class="filters" id="filterPills">
+        <button class="pill active" data-filter="all">All 21 Steps</button>
+        <button class="pill" data-filter="m1">M1: Remote Server (1–4)</button>
+        <button class="pill" data-filter="m2">M2: Multi-Tenant Data (5–8)</button>
+        <button class="pill" data-filter="m3">M3: Screens & Skills (9–10)</button>
+        <button class="pill" data-filter="m4">M4: State & Async (11–15)</button>
+        <button class="pill" data-filter="m5">M5: Production (16–18)</button>
+        <button class="pill" data-filter="m6">M6: Product & Capstone (19–21)</button>
+        <button class="pill" data-filter="defence">🎥 Defence Checkpoints</button>
+      </div>
+    </section>
+
+    <main class="grid" id="stepsGrid"></main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const STEPS = [
+      {
+        num: 1, milestone: "m1", milestoneLabel: "M1 · Remote Server",
+        title: "Hello World: Minimal Remote MCP Server",
+        worker: "learn-mcp-step-01", tag: "step-01-done", defence: false,
+        file: "requirements/step-01-hello-world.md",
+        tech: ["Cloudflare Workers", "Streamable HTTP", "createMcpHandler", "Vitest"],
+        summary: "Deploy a stateless TypeScript MCP server on Cloudflare Workers at /mcp with greet and get_time tools, and connect it to both Claude and ChatGPT.",
+        target: "Get the complete remote MCP loop working end-to-end: write TypeScript tools, deploy to a public HTTPS /mcp URL on Cloudflare Workers, and watch Claude & ChatGPT actually call your tools. Every single later step copies and builds on this Worker.",
+        ask: "Stockroom wants proof that its customers can reach a server of yours from Claude and ChatGPT over the internet before it pays for anything bigger. A live /mcp URL with two working tools is that proof.",
+        concepts: [
+          "<strong>Host vs. Client vs. Server:</strong> Claude/ChatGPT is the Host; its internal MCP client talks to your Cloudflare Worker MCP Server over HTTPS.",
+          "<strong>Remote (Streamable HTTP) vs. Local (stdio):</strong> Local servers only run on one laptop. Remote servers at /mcp work from claude.ai, ChatGPT, and for whole companies.",
+          "<strong>Stateless 2026-07-28 Spec:</strong> No sessions or Mcp-Session-Id. Create createMcpHandler once at module level, and pass a factory that builds a fresh McpServer on every request—never store request state in module memory."
+        ],
+        build: [
+          "Scaffold step-01-hello-world/ with TypeScript 7 (noEmit), wrangler config (learn-mcp-step-01), and compatibility_date >= 2026-08-04 (no nodejs_compat flag)",
+          "Two tools: greet (required name string) and get_time (optional IANA timezone)",
+          "Vitest + Workers test pool concurrency test sending 20 simultaneous tools/call requests",
+          "Live deployment at https://learn-mcp-step-01.<subdomain>.workers.dev/mcp"
+        ],
+        actions: [
+          "Complete Step 00 readiness check (Node 24+, Git, GitHub Desktop, Claude Project).",
+          "In your Claude Project thread, scaffold step-01-hello-world/ using createMcpHandler (from agents/mcp/server), NOT deprecated McpAgent.",
+          "Implement greet and get_time, then test locally with the MCP Inspector.",
+          "Run the 20-request concurrency Vitest test to prove zero shared module state.",
+          "Deploy with wrangler deploy, connect the /mcp URL in claude.ai / Claude Desktop and ChatGPT, and capture claude.png & chatgpt.png.",
+          "Write NOTES.md (starting with your live /mcp URL), commit in GitHub Desktop, tag step-01-done, and push."
+        ],
+        checklist: ["Live /mcp URL at top of NOTES.md", "claude.png & chatgpt.png showing greet tool", "20-request Vitest concurrency test passes", "Tagged step-01-done and pushed to your fork"]
+      },
+      {
+        num: 2, milestone: "m1", milestoneLabel: "M1 · Remote Server",
+        title: "Designing Good Tools",
+        worker: "learn-mcp-step-02", tag: "step-02-done", defence: false,
+        file: "requirements/step-02-tool-design.md",
+        tech: ["Zod Schemas", "Annotations", "Workers KV", "Structured Output"],
+        summary: "Refactor into a notes toolset backed by Workers KV with tight Zod schemas, structuredContent, readOnlyHint/destructiveHint annotations, and recoverable errors.",
+        target: "Master the art of MCP tool design. Because the AI model never reads your code—only tool names, descriptions, and schemas—well-designed tools prevent wrong calls, wasted tokens, and unsafe actions.",
+        ask: "Stockroom's first feature is account notes for sales reps ('called Ali at Karachi Foods, wants a price list on Friday'). The model must pick the right notes tool every time.",
+        concepts: [
+          "<strong>Descriptions Are Prompts:</strong> Tell the model what the tool does, when to use it, and what it returns.",
+          "<strong>Structured Output + Text:</strong> Return both human-readable text and machine-readable structuredContent JSON.",
+          "<strong>Annotations:</strong> Mark read tools with readOnlyHint: true (auto-approvable) and delete_note with destructiveHint: true (prompts user confirmation).",
+          "<strong>Recoverable Errors & Workers KV:</strong> Return clear isError: true messages instead of crashing. Store notes in Workers KV (bound as NOTES) so every Worker isolate shares state."
+        ],
+        build: [
+          "Notes toolset: list_notes, get_note, create_note, delete_note stored in Workers KV (NOTES)",
+          "Tight Zod input schemas (required fields, string limits, enums) + structuredContent",
+          "A deliberately badly designed tool in a separate file + markdown comparison explaining why the good design wins"
+        ],
+        actions: [
+          "Copy Step 01 source/config into step-02-tool-design/ and rename Worker to learn-mcp-step-02.",
+          "Create a Workers KV namespace with npx wrangler kv namespace create NOTES and bind it in wrangler config.",
+          "Build the 4 notes tools with annotations, structured output, and recoverable errors.",
+          "Create the bad-vs-good comparison file, deploy, and test 5 realistic prompts in Claude & ChatGPT.",
+          "Save claude.png, chatgpt.png, and NOTES.md, then commit, tag step-02-done, and push."
+        ],
+        checklist: ["KV namespace bound as NOTES", "All 4 tools have annotations & structuredContent", "Bad-vs-good tool comparison included", "claude.png, chatgpt.png & NOTES.md committed, tagged step-02-done"]
+      },
+      {
+        num: 3, milestone: "m1", milestoneLabel: "M1 · Remote Server",
+        title: "Resources and Prompts",
+        worker: "learn-mcp-step-03", tag: "step-03-done", defence: false,
+        file: "requirements/step-03-resources-and-prompts.md",
+        tech: ["Resources (note://{id})", "Prompts", "listChanged"],
+        summary: "Expose each note as a readable resource URI (note://{id}) and add a summarize_notes prompt, learning who controls tools vs. resources vs. prompts.",
+        target: "Learn all three core MCP primitives and when to use each. Even though MCP Prompts have mostly been replaced by Skills over MCP (Step 10), Resources are foundational because widgets (ui://) and skills (skill://) are built on them.",
+        ask: "Sales reps want to attach an account's notes directly to a chat, and managers want one ready-made way to ask for a weekly notes summary.",
+        concepts: [
+          "<strong>Who Controls What:</strong> The <em>Model</em> chooses Tools; the <em>User/Host App</em> attaches Resources; the <em>User</em> picks Prompts.",
+          "<strong>Resource Templates:</strong> Expose note://{id} via resources/list and resources/read without hardcoding each note.",
+          "<strong>listChanged Notifications:</strong> Notify clients when notes are created/deleted (reaches clients with an open subscriptions/listen stream).",
+          "<strong>Prompts vs. Skills:</strong> Prompts are static user-picked templates; Skills (Step 10) are dynamically loaded by the model."
+        ],
+        build: [
+          "Resource template note://{id} returning note text on resources/read (keeping Step 02 tools intact)",
+          "listChanged notification on note create/delete",
+          "summarize_notes prompt with optional tag argument",
+          "NOTES.md explaining tool vs. resource vs. prompt for every feature and why Skills replaced Prompts"
+        ],
+        actions: [
+          "Copy Step 02 into step-03-resources-and-prompts/ and rename Worker to learn-mcp-step-03.",
+          "Add note://{id} resources/list, resources/read, and listChanged notifications.",
+          "Add summarize_notes prompt and document primitive choices in NOTES.md.",
+          "Deploy and test in Claude, ChatGPT (or MCP Inspector if client doesn't surface resources/prompts), save screenshots, and tag step-03-done."
+        ],
+        checklist: ["Tools + Resources + Prompt all work", "NOTES.md documents primitive choices & client support", "claude.png, chatgpt.png & step-03-done tag"]
+      },
+      {
+        num: 4, milestone: "m1", milestoneLabel: "M1 · Remote Server",
+        title: "Adding Authorization with Better Auth & D1",
+        worker: "learn-mcp-step-04", tag: "step-04-done", defence: true,
+        file: "requirements/step-04-auth.md",
+        tech: ["OAuth 2.1", "Better Auth", "Cloudflare D1", "Organizations", "SSO"],
+        summary: "Lock /mcp behind OAuth 2.1 using Better Auth + D1. Every user belongs to a company (tenant) with a role, and KV keys are scoped by orgId & userId.",
+        target: "Milestone 1 Finale! Secure your server so only signed-in users can call tools, every user belongs to a company (tenant) with a role (admin/member), and no user can ever access another user's or company's notes.",
+        ask: "Stockroom sells to companies, not individuals. Each customer company's staff must sign in and see only their own notes, admins need extra rights, and enterprise prospects ask for company SSO.",
+        concepts: [
+          "<strong>The 401 OAuth Dance:</strong> Unauthenticated /mcp calls return 401 with discovery metadata; Claude/ChatGPT register, open sign-in, and send Bearer tokens.",
+          "<strong>Better Auth + Cloudflare D1:</strong> Stores users, sessions, organizations, members, and OAuth clients in D1 SQLite.",
+          "<strong>Tenant & Role From Token Only:</strong> Read userId and orgId from the verified token (never tool input), and check current role in D1 on every request.",
+          "<strong>Optional SSO:</strong> @better-auth/sso lets companies sign in with Okta/Entra ID (OIDC/SAML)."
+        ],
+        build: [
+          "D1 database + Better Auth migrations + OAuth discovery endpoints",
+          "Organization plugin creating a personal company on first sign-in with member/admin roles",
+          "KV keys prefixed org:<orgId>:user:<userId>:note:<noteId>",
+          "Admin-only list_company_members tool returning 403 for members + isolation tests"
+        ],
+        actions: [
+          "Copy Step 03 into step-04-auth/ and rename Worker to learn-mcp-step-04.",
+          "Create D1 database, run Better Auth migrations, and configure OAuth + organization plugin.",
+          "Protect /mcp, prefix all KV keys with orgId & userId, add list_company_members, and test cross-user/member refusals.",
+          "Set Wrangler secrets, deploy, sign in from Claude & ChatGPT, and capture screenshots.",
+          "Record Milestone 1 Project Defence video (<=5 min), add link + /mcp URL to NOTES.md, and tag step-04-done."
+        ],
+        checklist: ["Milestone 1 Defence Video (<=5 min) link in NOTES.md", "No secrets committed", "Cross-user & member role tests pass", "Tagged step-04-done"]
+      },
+      {
+        num: 5, milestone: "m2", milestoneLabel: "M2 · Multi-Tenant Data",
+        title: "Relational Databases & Normal Forms (Neon)",
+        worker: "learn-mcp-step-05", tag: "step-05-done", defence: false,
+        file: "requirements/step-05-relational-databases.md",
+        tech: ["Neon Postgres", "1NF / 2NF / 3NF", "Migrations", "Fixed SQL"],
+        summary: "Replace KV notes with Neon Postgres. Normalize a messy flat sales spreadsheet through 1NF, 2NF, and 3NF with composite org_id keys and read-only tools.",
+        target: "Move from toy KV notes to a real relational business database (Neon Postgres). Learn to design bug-free 3NF schemas and expose them through safe, fixed-SQL read-only tools—never letting the AI write raw SQL.",
+        ask: "Stockroom's customers want to ask business questions about their sales ('who bought the most last month?'), and their history arrives as a messy spreadsheet.",
+        concepts: [
+          "<strong>1NF, 2NF, 3NF:</strong> 1NF = one value per cell; 2NF = depend on the whole key; 3NF = no transitive dependencies (each fact stored once).",
+          "<strong>Intentional Copy:</strong> Keep unit_price on order_items so historical order totals don't change when catalog prices change.",
+          "<strong>Composite Tenant Keys:</strong> Include org_id in every primary key (org_id, id) and foreign key so cross-company references are impossible.",
+          "<strong>Fixed Parameterized SQL:</strong> Tools run pre-written, reviewed queries—never model-generated SQL."
+        ],
+        build: [
+          "Neon branch step-05 + numbered SQL migration runner in db/migrations/",
+          "staging.flat_sales table + normalized 3NF tables: customers, categories, products, orders, order_items",
+          "Read-only tools: describe_schema, answer_business_question (10 named queries), compare_designs"
+        ],
+        actions: [
+          "Copy Step 04 into step-05-relational-databases/, rename Worker to learn-mcp-step-05, and create Neon branch step-05.",
+          "Store Neon connection string in .dev.vars and Wrangler secrets (never git).",
+          "Write migrations for staging.flat_sales and normalize step-by-step to 3NF with org_id in every key.",
+          "Add the 3 read-only tools, seed sample data, deploy, test in Claude & ChatGPT, and add ER diagram + 3NF walkthrough to NOTES.md.",
+          "Commit screenshots + NOTES.md and tag step-05-done."
+        ],
+        checklist: ["Migrations run cleanly on fresh Neon branch", "1NF/2NF/3NF walkthrough & Mermaid ER diagram in NOTES.md", "No Neon connection string in git", "Tagged step-05-done"]
+      },
+      {
+        num: 6, milestone: "m2", milestoneLabel: "M2 · Multi-Tenant Data",
+        title: "Production Data Tools: Hyperdrive & RLS",
+        worker: "learn-mcp-step-06", tag: "step-06-done", defence: false,
+        file: "requirements/step-06-neon-production.md",
+        tech: ["Hyperdrive", "Forced RLS", "Least-Privilege Role", "Transactions"],
+        summary: "Pool Postgres connections via Hyperdrive (cache OFF), enforce Forced Row-Level Security with forTenant(), add cursor pagination and transactional writes.",
+        target: "Make database access production-safe under concurrent load. Even if a developer forgets a WHERE org_id = ... clause in a query, Postgres Forced Row-Level Security (RLS) will block any cross-company leak.",
+        ask: "Paying customers are onboarding. Staff will page through thousands of orders and create new ones, and must never see another company's rows—even if your code has a bug.",
+        concepts: [
+          "<strong>Cloudflare Hyperdrive (Caching OFF):</strong> Pools Postgres connections for fast Worker queries. Query caching MUST be OFF so cached rows never leak across tenants.",
+          "<strong>Forced RLS + forTenant():</strong> Least-privilege connector role (no BYPASSRLS) + ENABLE/FORCE ROW LEVEL SECURITY. Every tool runs inside forTenant() calling set_config('app.tenant_id', $1, true) per transaction.",
+          "<strong>Context Budgeting:</strong> Cursor pagination in list_orders keeps responses small enough for LLM context.",
+          "<strong>Data Matrix Test:</strong> Automated test trying every table across companies—verified by temporarily planting 3 bugs."
+        ],
+        build: [
+          "Hyperdrive binding (cache OFF) + dev/prod Neon branches + least-privilege DB role",
+          "list_orders (filters + cursor pagination), get_sales_summary, create_order (transactional)",
+          "Forced RLS policies (USING & WITH CHECK) + forTenant(ctx, fn) helper + data matrix test"
+        ],
+        actions: [
+          "Copy Step 05 into step-06-neon-production/, rename Worker to learn-mcp-step-06, and create Neon branch step-06.",
+          "Set up Hyperdrive (caching OFF) and create the least-privilege connector role.",
+          "Add list_orders, get_sales_summary, and transactional create_order.",
+          "Enable & Force RLS on all business tables, wrap all queries in forTenant(), and run the data matrix with 3 planted bugs.",
+          "Deploy, test in Claude & ChatGPT, save screenshots & NOTES.md, and tag step-06-done."
+        ],
+        checklist: ["Forced RLS on every business table", "Data matrix passes & caught 3 planted bugs", "Hyperdrive query caching OFF", "Tagged step-06-done"]
+      },
+      {
+        num: 7, milestone: "m2", milestoneLabel: "M2 · Multi-Tenant Data",
+        title: "Multi-Tenant MCP Servers & Databases",
+        worker: "learn-mcp-step-07", tag: "step-07-done", defence: false,
+        file: "requirements/step-07-multi-tenancy.md",
+        tech: ["Tenant Router", "Shared + Dedicated DB", "TenantEnvelope", "Cross-Tenant Tests"],
+        summary: "Make multi-tenancy the core architecture: Tenant Router for shared-RLS vs. dedicated enterprise Neon DBs, live membership checks, and cross-tenant tests.",
+        target: "Establish the multi-tenant architecture and shared helpers (tenantKey, tenantObjectName, TenantEnvelope) that every remaining step (8–21) relies on. Prove with automated tests that cross-tenant access is impossible.",
+        ask: "Stockroom is signing small distributors on a shared plan and a large retailer that insists on its own dedicated database and sign-in. One deployment must serve them all safely.",
+        concepts: [
+          "<strong>3 Isolation Models:</strong> Pool (shared schema + RLS), Bridge (schema per tenant), Silo (dedicated DB per tenant).",
+          "<strong>Tenant Router:</strong> Resolves { orgId, userId, role, tier } from the token and routes to shared or dedicated Hyperdrive transparently.",
+          "<strong>Live Membership Check:</strong> Re-checks D1 membership & role on every request so removed/demoted users lose access immediately.",
+          "<strong>Tenant Helpers:</strong> tenantKey() for KV, tenantObjectName() for Durable Objects, TenantEnvelope for Queues/Workflows/Tasks/Events."
+        ],
+        build: [
+          "TENANCY.md comparing isolation models and documenting the architecture",
+          "Tenant module + helpers + Tenant Router supporting shared & enterprise Neon DBs",
+          "Company tools: list_my_companies, get_company_settings, update_company_settings, invite_member, remove_member",
+          "tests/tenancy/ cross-tenant attack suite across shared & dedicated companies"
+        ],
+        actions: [
+          "Copy Step 06 into step-07-multi-tenancy/, rename Worker to learn-mcp-step-07, and create Neon branch step-07.",
+          "Write TENANCY.md, build the tenant module/helpers, and set up the dedicated enterprise Neon DB + Tenant Router.",
+          "Add company management tools (settings cached in KV under tenantKey) and optional per-company SSO.",
+          "Write and run tests/tenancy/ proving all cross-company attacks fail; record results in TENANCY.md.",
+          "Deploy, test as two different companies in Claude & ChatGPT, save screenshots, and tag step-07-done."
+        ],
+        checklist: ["TENANCY.md has comparison, decision & test results", "Cross-tenant suite passes for shared & dedicated", "No tool accepts org_id or user_id", "Tagged step-07-done"]
+      },
+      {
+        num: 8, milestone: "m2", milestoneLabel: "M2 · Multi-Tenant Data",
+        title: "Search by Meaning with pgvector",
+        worker: "learn-mcp-step-08", tag: "step-08-done", defence: true,
+        file: "requirements/step-08-semantic-search-pgvector.md",
+        tech: ["pgvector", "Workers AI (bge-m3)", "Citations", "CI Evals"],
+        summary: "Add tenant-scoped semantic search inside Neon using pgvector and bge-m3 (1,024 dims). Answers cite document & line, or abstain below a threshold.",
+        target: "Milestone 2 Finale! Build safe, tenant-scoped RAG inside Neon Postgres so the AI answers policy and product questions with exact citations—and honestly abstains when documents don't cover the question.",
+        ask: "Customers ask questions their tables can't answer (discount rules, return policies, cold-storage products) and need cited answers from their own docs.",
+        concepts: [
+          "<strong>pgvector in Neon:</strong> Storing vector(1024) embeddings in Postgres means existing Forced RLS automatically isolates every company's documents.",
+          "<strong>bge-m3 on Workers AI:</strong> Both stored passages and user queries must use the exact same 1,024-dim embedding model.",
+          "<strong>Threshold & Abstain:</strong> Below a similarity threshold, return abstained: true so the model never hallucinates from weak matches.",
+          "<strong>Retrieval Evals in CI:</strong> 12-question evals/retrieval.json using a deterministic test embedder in CI."
+        ],
+        build: [
+          "Migration enabling pgvector, policy_documents, policy_passages (with Forced RLS), and product description embeddings",
+          "embed() helper using @cf/baai/bge-m3 + deterministic CI test embedder + npm run embed",
+          "Tools: search_sales_policy (cites or abstains), find_products, add_policy_document (admin only)",
+          "evals/retrieval.json + HNSW index + EXPLAIN analysis"
+        ],
+        actions: [
+          "Copy Step 07 into step-08-semantic-search-pgvector/, rename Worker to learn-mcp-step-08, and create Neon branch step-08.",
+          "Enable pgvector, add AI binding, embed sample policies for two companies.",
+          "Build search_sales_policy, find_products, and add_policy_document with RLS & cross-tenant tests.",
+          "Run npm run eval:retrieval, tune threshold, add HNSW index, deploy, and test in Claude & ChatGPT.",
+          "Record Milestone 2 Defence Video (<=5 min), update NOTES.md with metrics & link, and tag step-08-done."
+        ],
+        checklist: ["Milestone 2 Defence Video (<=5 min) in NOTES.md", "evals/retrieval.json runs in CI", "Cross-company search isolation test passes", "Tagged step-08-done"]
+      },
+      {
+        num: 9, milestone: "m3", milestoneLabel: "M3 · Screens & Skills",
+        title: "Generative UI with MCP Apps",
+        worker: "learn-mcp-step-09", tag: "step-09-done", defence: false,
+        file: "requirements/step-09-generative-ui-mcp-apps.md",
+        tech: ["React", "MCP Apps (ui://)", "@modelcontextprotocol/ext-apps"],
+        summary: "Bundle interactive React widgets (OrdersTable, SalesChart, OrderForm) as ui:// resources using portable MCP Apps APIs for both Claude and ChatGPT.",
+        target: "Give your MCP server a visual interface! Build portable React widgets that render inside sandboxed iframes directly inside Claude and ChatGPT chats, and can call tools back through the host.",
+        ask: "Customers' staff find long text tables hard to read in chat. Stockroom wants real screens (orders table, sales chart, order form) that appear when someone asks.",
+        concepts: [
+          "<strong>MCP Apps (ui://):</strong> Server registers self-contained HTML/JS React bundles as ui:// resources and links tools to them.",
+          "<strong>Portable Standard:</strong> Use @modelcontextprotocol/ext-apps ONLY—never ChatGPT-specific window.openai—so one server works in both Claude and ChatGPT.",
+          "<strong>Two-Way Messaging:</strong> OrderForm calls create_order back through the host, and the server re-checks auth & company.",
+          "<strong>Fixed Screens (Lesson 20.10):</strong> Model picks from pre-built widgets here; Step 19 upgrades to composable approved parts."
+        ],
+        build: [
+          "React widget build pipeline bundling self-contained ui:// resources",
+          "OrdersTable (linked to list_orders), SalesChart (get_sales_summary), OrderForm (calls create_order)",
+          "Text fallback behind every screen for non-UI clients"
+        ],
+        actions: [
+          "Copy Step 08 into step-09-generative-ui-mcp-apps/, rename Worker to learn-mcp-step-09, and create Neon branch step-09.",
+          "Set up React widget bundler and build OrdersTable, SalesChart, and OrderForm.",
+          "Tune tool/widget descriptions so the model chooses the right widget per prompt.",
+          "Deploy, test rendering, theming, and callbacks in Claude & ChatGPT, save screenshots, and tag step-09-done."
+        ],
+        checklist: ["Widgets render in Claude & ChatGPT", "Portable @modelcontextprotocol/ext-apps only", "Widget callbacks re-check caller's company", "Tagged step-09-done"]
+      },
+      {
+        num: 10, milestone: "m3", milestoneLabel: "M3 · Screens & Skills",
+        title: "Skills over MCP",
+        worker: "learn-mcp-step-10", tag: "step-10-done", defence: true,
+        file: "requirements/step-10-skills-over-mcp.md",
+        tech: ["Skills over MCP", "skill://", "cacheScope: private"],
+        summary: "Serve packaged know-how from the server: a shared monthly-sales-review skill plus a per-company company-playbook skill built from Neon settings.",
+        target: "Milestone 3 Finale! Separate 'what tools exist' from 'how to do the job well'. Serve versioned playbooks directly from your authenticated MCP server—including per-company playbooks no static plugin can offer.",
+        ask: "Every Stockroom customer sells differently. Stockroom wants one shared sales-review playbook plus each customer's own targets, terms, and sign-off rules served only to them.",
+        concepts: [
+          "<strong>Progressive Disclosure:</strong> Short skill metadata up front; full instructions load via skills/get & resources/read only when needed.",
+          "<strong>Per-Company Skills:</strong> Built dynamically from Neon for ctx.orgId, returned with cacheScope: 'private'.",
+          "<strong>Approval & Injection Safety:</strong> Bump skill version on edits so clients re-prompt user approval; render admin text as quoted data, never raw instructions."
+        ],
+        build: [
+          "Shared monthly-sales-review skill guiding Neon queries + widget selection",
+          "Dynamic per-company company-playbook skill + admin-only update_company_playbook tool",
+          "Cross-company isolation tests across skills/list, skills/get, and resources/read"
+        ],
+        actions: [
+          "Copy Step 09 into step-10-skills-over-mcp/, rename Worker to learn-mcp-step-10, and create Neon branch step-10.",
+          "Implement monthly-sales-review and dynamic company-playbook skills + update_company_playbook.",
+          "Move procedural instructions out of tool descriptions into skills; test isolation.",
+          "Deploy, test in Claude/ChatGPT/Inspector, record Milestone 3 Defence Video (<=5 min), update NOTES.md, and tag step-10-done."
+        ],
+        checklist: ["Milestone 3 Defence Video (<=5 min) in NOTES.md", "cacheScope: private on per-company skills", "Cross-company skill isolation tests pass", "Tagged step-10-done"]
+      },
+      {
+        num: 11, milestone: "m4", milestoneLabel: "M4 · State & Async",
+        title: "Per-User State with Durable Objects",
+        worker: "learn-mcp-step-11", tag: "step-11-done", defence: false,
+        file: "requirements/step-11-durable-objects.md",
+        tech: ["Durable Objects", "Rate Limiting", "Alarms"],
+        summary: "Add a UserState Durable Object (named org:<orgId>:user:<userId>) for strongly consistent draft orders, 20-writes/min rate limits, and 24h cleanup alarms.",
+        target: "Handle strongly consistent, short-lived per-user state (drafts & exact rate limits) without polluting Neon or hitting KV's eventual-consistency delays—while keeping /mcp itself 100% stateless.",
+        ask: "Reps build an order over several chat messages, and one customer's script hammered write tools. Stockroom needs persistent draft orders and strict per-user rate limits.",
+        concepts: [
+          "<strong>Durable Object:</strong> Single-threaded named instance with private storage—every request for that name hits the exact same instance (strong consistency).",
+          "<strong>Tenant-Scoped Naming:</strong> Always name via tenantObjectName(ctx) (org:<orgId>:user:<userId>) from the verified token.",
+          "<strong>Alarms:</strong> Scheduled self-cleanup timer (24h) that expires abandoned drafts using zero CPU while idle."
+        ],
+        build: [
+          "UserState Durable Object class bound in wrangler config",
+          "Draft order tools: add_to_draft, view_draft, clear_draft, submit_draft (clears only after Neon write succeeds)",
+          "20 writes/minute per-user rate limit returning recoverable retry-after errors + 24h alarm"
+        ],
+        actions: [
+          "Copy Step 10 into step-11-durable-objects/, rename Worker to learn-mcp-step-11, and create Neon branch step-11.",
+          "Create & bind UserState Durable Object with tenantObjectName(ctx).",
+          "Build the 4 draft tools, 20/min rate limiter, 24h cleanup alarm, and cross-org isolation test.",
+          "Deploy, test multi-message draft + rate limit in Claude & ChatGPT, save screenshots, and tag step-11-done."
+        ],
+        checklist: ["DO named from verified orgId & userId only", "Cross-org same-userId isolation test passes", "Screenshots show draft & rate-limit error", "Tagged step-11-done"]
+      },
+      {
+        num: 12, milestone: "m4", milestoneLabel: "M4 · State & Async",
+        title: "Background Work with Queues",
+        worker: "learn-mcp-step-12", tag: "step-12-done", defence: false,
+        file: "requirements/step-12-queues.md",
+        tech: ["Cloudflare Queues", "DLQ", "Idempotency", "TenantEnvelope"],
+        summary: "Process bulk CSV order imports asynchronously using Cloudflare Queues, batches of 50, idempotent writes, dead-letter queues, and runtime authority checks.",
+        target: "Offload slow, high-volume batch work so MCP tools answer in <1 second while Cloudflare Queues reliably process batches in the background with retries and runtime permission checks.",
+        ask: "New customers arrive with years of orders in CSV files. Stockroom wants background imports that retry transient failures and report bad rows while chat stays responsive.",
+        concepts: [
+          "<strong>Producer & Consumer:</strong> bulk_import_orders enqueues batches of 50 and returns importId immediately; queue() consumer processes them.",
+          "<strong>At-Least-Once & Idempotency:</strong> Key orders by (importId, rowNumber) so retried batches never create duplicates.",
+          "<strong>Dead-Letter Queue (DLQ):</strong> Holds messages that repeatedly fail so no work is silently lost.",
+          "<strong>Authority at Run Time:</strong> Consumer re-checks D1 membership/role before writing—if user was removed mid-import, remaining batches are refused."
+        ],
+        build: [
+          "order-imports queue + order-imports-dlq bound as producer & consumer",
+          "bulk_import_orders & get_import_status tools + imports table in Neon",
+          "Idempotent queue consumer + authority-at-run-time test"
+        ],
+        actions: [
+          "Copy Step 11 into step-12-queues/, rename Worker to learn-mcp-step-12, and create Neon branch step-12.",
+          "Create queues via Wrangler, bind them, and implement bulk_import_orders + get_import_status.",
+          "Build the idempotent consumer with TenantEnvelope & runtime D1 re-check; add mid-import user-removal test.",
+          "Deploy, test with sample CSV containing bad rows in Claude & ChatGPT, note File Uploads future design in NOTES.md, and tag step-12-done."
+        ],
+        checklist: ["Authority-at-run-time test passes", "Every queue message carries TenantEnvelope", "File Uploads (R2) note in NOTES.md", "Tagged step-12-done"]
+      },
+      {
+        num: 13, milestone: "m4", milestoneLabel: "M4 · State & Async",
+        title: "Durable Jobs with Cloudflare Workflows",
+        worker: "learn-mcp-step-13", tag: "step-13-done", defence: false,
+        file: "requirements/step-13-cloudflare-workflows.md",
+        tech: ["Cloudflare Workflows", "step.do", "step.waitForEvent"],
+        summary: "Build a durable generate_sales_report Workflow with retryable steps and a manager approval gate (step.waitForEvent) that re-checks admin authority.",
+        target: "Run multi-stage jobs that take minutes, survive crashes/redeploys, and pause for human approval without consuming CPU—forming the durable engine that Step 14 exposes as standard MCP Tasks.",
+        ask: "Year-end sales reports take minutes to build and must wait for a manager's approval before publishing.",
+        concepts: [
+          "<strong>Durable Execution (step.do):</strong> Each finished step's output is persisted; crashes resume from the failed step without re-running completed ones.",
+          "<strong>Waiting for Humans (step.waitForEvent):</strong> Pauses the Workflow at zero CPU cost until approve_report sends the event.",
+          "<strong>Authority at Run Time:</strong> Right before publishing, re-check D1 to ensure approver is still admin and starter is still a member."
+        ],
+        build: [
+          "generate_sales_report Workflow class bound in wrangler config",
+          "Tools: start_sales_report, get_report_status, approve_report (admin only)",
+          "Runtime authority test: demoting approver between approval & publish refuses publish"
+        ],
+        actions: [
+          "Copy Step 12 into step-13-cloudflare-workflows/, rename Worker to learn-mcp-step-13, and create Neon branch step-13.",
+          "Implement generate_sales_report Workflow with idempotent step.do blocks and step.waitForEvent.",
+          "Add the 3 tools with TenantEnvelope scoping and the demoted-approver test.",
+          "Deploy, test starting, polling, and approving a report in Claude & ChatGPT, save screenshots, and tag step-13-done."
+        ],
+        checklist: ["Demoted approver test passes", "Workflow runs carry TenantEnvelope", "Screenshots show report start, status & approval", "Tagged step-13-done"]
+      },
+      {
+        num: 14, milestone: "m4", milestoneLabel: "M4 · State & Async",
+        title: "Long-Running Work with Tasks",
+        worker: "learn-mcp-step-14", tag: "step-14-done", defence: false,
+        file: "requirements/step-14-tasks.md",
+        tech: ["MCP Tasks", "tasks/get", "input_required", "TaskStatus Widget"],
+        summary: "Expose the Step 13 Workflow through the standard MCP Tasks extension (tasks/get, cancel, input_required elicitation) while keeping plain-tool fallbacks.",
+        target: "Replace custom start/poll tools with the standard MCP Tasks extension (io.modelcontextprotocol/tasks) so Claude natively tracks progress, handles input_required confirmations, and cancels runs.",
+        ask: "Stockroom wants long jobs to appear as standard MCP Tasks so Claude tracks progress and fetches results without custom status tools.",
+        concepts: [
+          "<strong>Task Handle = Workflow ID:</strong> Any stateless Worker can answer tasks/get or cancel by looking up the Workflow instance and verifying company ownership.",
+          "<strong>input_required + tasks/update:</strong> Reports >1 year pause and ask for user confirmation via elicitation; re-checks user membership when resumed.",
+          "<strong>Graceful Fallback:</strong> Keep Step 13's start_sales_report & get_report_status for clients without Tasks support."
+        ],
+        build: [
+          "Task-enabled generate_sales_report backed by Step 13 Workflow",
+          "Progress reporting, cancellation (terminates Workflow), and >1-year input_required elicitation",
+          "TaskStatus React widget + plain-tool fallbacks + cross-company & mid-wait removal tests"
+        ],
+        actions: [
+          "Copy Step 13 into step-14-tasks/, rename Worker to learn-mcp-step-14, and create Neon branch step-14.",
+          "Expose Workflow as an MCP Task, add progress/cancel, input_required elicitation, and TaskStatus widget.",
+          "Add tests for cross-company task refusal and user removal during input_required.",
+          "Deploy, test in Claude/ChatGPT/Inspector, record client support in NOTES.md, and tag step-14-done."
+        ],
+        checklist: ["tasks/get & cancel refuse other companies", "Mid-wait user removal cancels task", "Fallback tools work", "Tagged step-14-done"]
+      },
+      {
+        num: 15, milestone: "m4", milestoneLabel: "M4 · State & Async",
+        title: "Events",
+        worker: "learn-mcp-step-15", tag: "step-15-done", defence: true,
+        file: "requirements/step-15-events.md",
+        tech: ["MCP Events", "Queues", "Durable Objects", "Deduplication"],
+        summary: "Emit order.created and sales.threshold_reached events via a Queue using UserState subscriptions, with unique event IDs and a list_recent_events fallback.",
+        target: "Milestone 4 Finale! Enable server-initiated business notifications (poll, push, or webhook) without blocking tool calls—combining Durable Objects, Queues, and the MCP Events extension.",
+        ask: "Managers want to hear immediately when something happens (a new order, a monthly target crossed) instead of asking every hour.",
+        concepts: [
+          "<strong>MCP Events Extension:</strong> Supports poll, push, and webhook delivery; keep list_recent_events as a plain-tool fallback.",
+          "<strong>Non-Blocking Queue Delivery:</strong> create_order enqueues events so slow subscribers never slow down writes.",
+          "<strong>Minimal Payloads & Deduplication:</strong> Carry IDs (never full PII) and a unique eventId so duplicate deliveries are safely ignored."
+        ],
+        build: [
+          "order.created & sales.threshold_reached events delivered via Queue + UserState subscriptions",
+          "list_recent_events fallback tool",
+          "Cross-company event isolation & duplicate-delivery tests"
+        ],
+        actions: [
+          "Copy Step 14 into step-15-events/, rename Worker to learn-mcp-step-15, and create Neon branch step-15.",
+          "Define events, store subscriptions in UserState DO, emit via Queue, and add list_recent_events.",
+          "Test isolation and deduplication; deploy and verify in Claude/ChatGPT/Inspector.",
+          "Record Milestone 4 Defence Video (<=5 min), update NOTES.md, and tag step-15-done."
+        ],
+        checklist: ["Milestone 4 Defence Video (<=5 min) in NOTES.md", "Event isolation & dedup tests pass", "Client support matrix noted in NOTES.md", "Tagged step-15-done"]
+      },
+      {
+        num: 16, milestone: "m5", milestoneLabel: "M5 · Production",
+        title: "Security Hardening for MCP Servers",
+        worker: "learn-mcp-step-16", tag: "step-16-done", defence: false,
+        file: "requirements/step-16-security-hardening.md",
+        tech: ["SECURITY.md", "Token Audience", "Elicitation + HMAC", "Prompt Injection"],
+        summary: "Write a formal threat model (SECURITY.md), enforce token audience checks, HMAC-sealed elicitation confirmations, prompt injection defenses, and audit logs.",
+        target: "Harden the entire server against MCP-specific attacks—prompt injection, token replay, privilege escalation, and unconfirmed destructive actions—and prove every fix with automated tests.",
+        ask: "A large retailer's security team sends Stockroom a security questionnaire before connecting anything. Stockroom needs a threat model and test-backed proof.",
+        concepts: [
+          "<strong>Token Audience (aud) & No Passthrough:</strong> Reject tokens issued for other servers; never forward user tokens to 3rd-party APIs.",
+          "<strong>HMAC-Sealed requestState:</strong> Destructive tools pause with form-mode elicitation; pending state is HMAC-signed and bound to org, user, tool, args, and short expiry.",
+          "<strong>Prompt Injection Defense:</strong> Mark DB/CSV/event text as untrusted data and escape in widgets—never execute injected instructions.",
+          "<strong>Audit Log:</strong> Structured record of (user, tool, time, result) with zero secrets or PII."
+        ],
+        build: [
+          "SECURITY.md threat model with ranked risks, fixes, and passing test references",
+          "Audience/issuer/expiry checks, per-tool scopes, HMAC-sealed elicitation (+ 2-call fallback)",
+          "Runtime authority checks in all async workers + prompt injection test + audit log"
+        ],
+        actions: [
+          "Copy Step 15 into step-16-security-hardening/, rename Worker to learn-mcp-step-16, and create Neon branch step-16.",
+          "Write SECURITY.md threat model first, then harden tokens, scopes, inputs, outputs, and secrets.",
+          "Add HMAC-sealed elicitation confirmations for destructive tools + replay/cross-company refusal tests.",
+          "Add prompt-injection test on order notes, deploy, verify in Claude & ChatGPT, and tag step-16-done."
+        ],
+        checklist: ["SECURITY.md complete & all security tests pass", "Elicitation replay/tamper/expiry tests pass", "Prompt injection test passes", "Tagged step-16-done"]
+      },
+      {
+        num: 17, milestone: "m5", milestoneLabel: "M5 · Production",
+        title: "Testing, Evals and Observability",
+        worker: "learn-mcp-step-17", tag: "step-17-done", defence: false,
+        file: "requirements/step-17-testing-and-observability.md",
+        tech: ["Vitest Workers Pool", "30-Prompt Evals", "Workers Logs & Traces", "CI"],
+        summary: "Build unit/integration tests in the Workers runtime, a 30-prompt tool/widget eval suite via the Claude API, structured JSON logs/traces, and GitHub Actions CI.",
+        target: "Verify both kinds of MCP correctness: code correctness (Vitest in Workers runtime + CI) and model-behavior correctness (30-prompt evals via Claude API + manual client pass), backed by structured logs and traces.",
+        ask: "Stockroom ships weekly and can't afford a reworded tool description silently breaking workflows. It needs tests, evals, and logs that catch issues first.",
+        concepts: [
+          "<strong>Tests vs. Evals:</strong> Unit/integration tests verify your code; Evals verify the AI model actually picks the right tool and widget.",
+          "<strong>Workers Vitest Pool:</strong> Runs tests inside the real Cloudflare Workers runtime with KV, D1, DO, and Queue bindings.",
+          "<strong>Observability:</strong> Structured JSON logs + custom traces/spans across Neon, Queues, and Workflows."
+        ],
+        build: [
+          "Vitest unit, integration, and cross-tenant isolation tests running in GitHub Actions CI",
+          "evals/ with 30 realistic prompts run automatically via Claude API + manual Claude/ChatGPT pass",
+          "Structured JSON logs, Workers traces/custom spans, and OBSERVABILITY.md"
+        ],
+        actions: [
+          "Copy Step 16 into step-17-testing-and-observability/, rename Worker to learn-mcp-step-17, and create Neon branch step-17.",
+          "Set up Workers Vitest integration and write unit + MCP integration + isolation tests.",
+          "Create 30-prompt evals/ suite, run automated evals via Claude API, and do manual pass in Claude & ChatGPT.",
+          "Add structured logging, traces, OBSERVABILITY.md, and GitHub Actions CI; deploy and tag step-17-done."
+        ],
+        checklist: ["CI passes on push with cross-tenant suite", "Automated & manual eval results in evals/", "Logs & trace screenshots committed", "Tagged step-17-done"]
+      },
+      {
+        num: 18, milestone: "m5", milestoneLabel: "M5 · Production",
+        title: "Deploying and Testing on Claude & ChatGPT",
+        worker: "learn-mcp-step-18", tag: "step-18-done", defence: true,
+        file: "requirements/step-18-deploy-and-test.md",
+        tech: ["Environments", "CI/CD Gate", "Rollbacks", "Cross-Client QA"],
+        summary: "Configure isolated dev/staging/production environments, gate production behind CI tests + staging evals, run a cross-client checklist, and practice rollbacks.",
+        target: "Milestone 5 Finale! Take your server to production safely with isolated environments, automated CI/CD quality gates, cross-client QA, and practiced instant rollbacks.",
+        ask: "Stockroom is going live with paying customers. It needs isolated staging and production, safe gated releases with rollbacks, and proof everything works across Claude and ChatGPT.",
+        concepts: [
+          "<strong>Environment Isolation:</strong> Separate D1, Neon branches, KV, DOs, Queues, and secrets for dev, staging, and production.",
+          "<strong>Gated CI/CD:</strong> Push -> tests; merge to main -> deploy staging -> run evals -> manual approval -> deploy production.",
+          "<strong>Instant Rollbacks:</strong> Revert production to the previous Worker version in one command."
+        ],
+        build: [
+          "Wrangler dev, staging, and production environments with separate bindings/secrets",
+          "GitHub Actions pipeline gating production on tests & staging eval pass rate",
+          "Cross-client manual QA checklist + release checklist + practiced rollback"
+        ],
+        actions: [
+          "Copy Step 17 into step-18-deploy-and-test/, rename Worker to learn-mcp-step-18, and create Neon branch step-18.",
+          "Configure staging & production environments in Wrangler and extend CI/CD with eval gate + manual prod approval.",
+          "Run the full cross-client manual test plan in claude.ai, Claude Desktop, and ChatGPT, and practice a rollback.",
+          "Record Milestone 5 Defence Video (<=5 min), update NOTES.md, and tag step-18-done."
+        ],
+        checklist: ["Milestone 5 Defence Video (<=5 min) in NOTES.md", "Staging & prod isolated (no shared tenant data)", "Cross-client QA screenshots committed", "Tagged step-18-done"]
+      },
+      {
+        num: 19, milestone: "m6", milestoneLabel: "M6 · Product",
+        title: "Generative UI: Intent-Driven Sales Dashboard",
+        worker: "learn-mcp-step-19", tag: "step-19-done", defence: false,
+        file: "requirements/step-19-generative-ui-dashboard.md",
+        tech: ["Composable Widgets", "Generative UI", "20-Prompt Eval"],
+        summary: "Deliver the bootcamp's North Star: a composable library of approved React widgets (KPI card, table, chart, form, report) chosen dynamically from user intent.",
+        target: "Achieve the bootcamp's North Star: Generative UI + MCP. Instead of rigid menus or unsafe LLM-generated HTML, the model composes screens from your approved React widget library based on user intent.",
+        ask: "Stockroom's managers don't want to learn a dashboard. They want to ask 'how did we do last quarter?' and get the exact right screen—this is what Stockroom sells on.",
+        concepts: [
+          "<strong>Intent Over Navigation:</strong> The user's natural-language question drives which widgets appear.",
+          "<strong>Approved-Parts UI (Lesson 20.10):</strong> Safer than open LLM HTML; more flexible than 1-widget-per-tool.",
+          "<strong>Unified Data Sources:</strong> Widgets pull from Neon, UserState drafts, Queue import status, and Workflow reports."
+        ],
+        build: [
+          "Composable widget library: KPI card, table, chart, form, report with consistent theming",
+          "Intent-to-UI mapping across tools and monthly-sales-review skill",
+          "20-prompt evaluation script + retrospective in NOTES.md"
+        ],
+        actions: [
+          "Copy Step 18 into step-19-generative-ui-dashboard/, rename Worker to learn-mcp-step-19, and create Neon branch step-19.",
+          "Map 10 intents to tools/skills/widgets and refactor widgets into a composable library.",
+          "Run the 20-prompt evaluation in Claude & ChatGPT, write retrospective in NOTES.md, save screenshots, and tag step-19-done."
+        ],
+        checklist: ["2+ distinct intents produce distinct widgets in Claude & ChatGPT", "20-prompt eval & retrospective in NOTES.md", "All intents tenant-scoped", "Tagged step-19-done"]
+      },
+      {
+        num: 20, milestone: "m6", milestoneLabel: "M6 · Product",
+        title: "Billing and Distribution",
+        worker: "learn-mcp-step-20", tag: "step-20-done", defence: false,
+        file: "requirements/step-20-billing-and-distribution.md",
+        tech: ["Stripe (Test Mode)", "URL-Mode Elicitation", "Usage Metering", "DISTRIBUTION.md"],
+        summary: "Monetize with Stripe Checkout & webhooks, enforce per-company monthly usage limits in Durable Objects, and prepare directory submissions for Claude & ChatGPT.",
+        target: "Turn your MCP server into a sellable SaaS product. Enforce plans and usage limits on the server (never trusting the chat UI), handle Stripe Checkout outside chat, and prepare public directory listings.",
+        ask: "Stockroom needs revenue: subscription plans per customer company, usage limits protecting its cloud costs, and listings in Claude's and ChatGPT's directories.",
+        concepts: [
+          "<strong>Server-Enforced Billing:</strong> Check company plan & Durable Object usage counter (org:<orgId>) on every tool call.",
+          "<strong>URL-Mode Elicitation:</strong> Send users to Stripe Checkout outside chat—never collect card details in chat or widgets.",
+          "<strong>Webhook Security:</strong> Verify Stripe signatures, look up company from server-stored session ID (never trust metadata), deduplicate events, ignore stale out-of-order events."
+        ],
+        build: [
+          "3 subscription plans in Neon + Stripe test-mode Checkout + verified webhook endpoint",
+          "Company Durable Object metering + get_my_plan tool/widget + cost-confirmation elicitation",
+          "6 billing attack tests + DISTRIBUTION.md submission pack for Claude & ChatGPT directories"
+        ],
+        actions: [
+          "Copy Step 19 into step-20-billing-and-distribution/, rename Worker to learn-mcp-step-20, and create Neon branch step-20.",
+          "Set up Stripe test-mode products/prices, Checkout sessions, and verified webhook handler.",
+          "Add per-company DO usage metering, URL-mode elicitation upgrades, and run all 6 billing attack tests.",
+          "Write DISTRIBUTION.md (privacy policy, terms, reviewer test account, checklists), test purchase flow, and tag step-20-done."
+        ],
+        checklist: ["All 6 billing attack tests pass", "Stripe in test mode only + signatures verified", "DISTRIBUTION.md complete", "Tagged step-20-done"]
+      },
+      {
+        num: 21, milestone: "m6", milestoneLabel: "M6 · Product",
+        title: "Capstone: Complete MCP App for a Real Client",
+        worker: "learn-mcp-step-21", tag: "step-21-done", defence: true,
+        file: "requirements/step-21-capstone-mcp-app.md",
+        tech: ["Stockroom Inventory", "Core + >=2 Extras", "CLIENT.md", "25-Prompt Eval"],
+        summary: "Build a brand-new, client-ready MCP App (Stockroom Inventory or your own client) from a brief: all Core rows + >=2 justified Extras, CLIENT.md, demo video & defence.",
+        target: "Milestone 6 Finale & Portfolio Piece (Graded out of 20, pass >= 14)! Prove you can act as a real Forward Deployed Engineer: interview a client, design the simplest architecture that fits, build it cleanly, price it, and defend it.",
+        ask: "Stockroom's sales assistant is selling; now customers want Stockroom Inventory (products, stock levels, suppliers, purchase orders)—or bring a real client of your own.",
+        concepts: [
+          "<strong>Judgment Over Tech Count:</strong> Build every Core row + at least 2 justified Extra rows. Adding unnecessary tech costs points!",
+          "<strong>Client Handover (CLIENT.md):</strong> 30-min discovery notes, 1-page proposal, cost-backed monthly price, live demo feedback, and 5 client acceptance tests.",
+          "<strong>Two Videos:</strong> <=3-min Client Demo Video (selling the product) + <=10-min Project Defence Video (explaining the code)."
+        ],
+        build: [
+          "Fresh product (Stockroom Inventory or own client): all Core rows + >=2 justified Extras (with fallbacks)",
+          "3NF Neon schema + RLS, intent-driven widgets, SECURITY.md, CI/CD, and 25-prompt evaluation",
+          "NOTES.md (Mermaid architecture, setup steps, pricing, evals) + CLIENT.md + Demo & Defence videos"
+        ],
+        actions: [
+          "Copy Step 20 into step-21-capstone-mcp-app/ as a skeleton, rename Worker to learn-mcp-step-21, and strip sales-specific code.",
+          "Design architecture (Core + >=2 Extras) in NOTES.md, create new D1 + Neon branch, and build core inventory schema/tools.",
+          "Build Stock Table, Reorder Form, Purchase-Order Card, and KPI Dashboard widgets + chosen Extras.",
+          "Add SECURITY.md, CI/CD, 25-prompt eval, pricing, and validate with a real business/classmate in CLIENT.md.",
+          "Record <=3-min Demo Video & <=10-min Defence Video, commit screenshots (3+ screens), tag step-21-done, and submit!"
+        ],
+        checklist: ["Every Core row + >=2 justified Extras", "CLIENT.md & NOTES.md complete", "Demo video (<=3m) + Defence video (<=10m) in NOTES.md", "3+ intent screens in claude.png & chatgpt.png, tagged step-21-done"]
+      }
+    ];
+
+    const STORAGE_KEY = "fde_mcp_completed_steps_v1";
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("stepsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterPills = document.getElementById("filterPills");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalBody = document.getElementById("modalBody");
+    const modalClose = document.getElementById("modalClose");
+    const themeBtn = document.getElementById("themeBtn");
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const count = completed.size;
+      const pct = Math.round((count / 21) * 100);
+      document.getElementById("progressText").textContent = `${count} / 21 Steps (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function updateCountdown() {
+      // Dec 13, 2026 23:59:00 PKT (UTC+5)
+      const target = new Date("2026-12-13T23:59:00+05:00").getTime();
+      const now = Date.now();
+      const diff = target - now;
+      const el = document.getElementById("countdown");
+      if (diff <= 0) {
+        el.textContent = "Closed";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      el.textContent = `${d}d ${h}h ${m}m ${s}s`;
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = STEPS.filter((s) => {
+        const matchesFilter =
+          activeFilter === "all" ||
+          (activeFilter === "defence" && s.defence) ||
+          s.milestone === activeFilter;
+        if (!matchesFilter) return false;
+        if (!q) return true;
+        const hay = `${s.num} ${s.title} ${s.summary} ${s.target} ${s.tech.join(" ")} ${s.concepts.join(" ")} ${s.build.join(" ")} ${s.actions.join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">No steps match "<strong>${searchQuery}</strong>". Try clearing the search or filter.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((s) => {
+        const isDone = completed.has(s.num);
+        return `
+          <article class="card ${isDone ? "completed" : ""}" data-step="${s.num}">
+            <div class="card-top">
+              <div class="badges">
+                <span class="step-num">STEP ${String(s.num).padStart(2, "0")}</span>
+                ${s.defence ? `<span class="badge-defence">🎥 Defence</span>` : ""}
+              </div>
+              <button class="check-btn" data-toggle="${s.num}" title="Mark step complete" aria-label="Mark step ${s.num} complete">
+                ${isDone ? "✓" : ""}
+              </button>
+            </div>
+            <h3>${s.title}</h3>
+            <p class="card-desc">${s.summary}</p>
+            <div class="tags">
+              ${s.tech.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              <span>${s.milestoneLabel}</span>
+              <span>${s.tag}</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(stepNum) {
+      const s = STEPS.find((x) => x.num === stepNum);
+      if (!s) return;
+      const isDone = completed.has(s.num);
+      modalBody.innerHTML = `
+        <div class="badges">
+          <span class="step-num">STEP ${String(s.num).padStart(2, "0")}</span>
+          <span class="tag">${s.milestoneLabel}</span>
+          ${s.defence ? `<span class="badge-defence">🎥 Project Defence Required</span>` : ""}
+        </div>
+        <h2>${s.title}</h2>
+        <p style="color: var(--text-muted); margin-bottom: 14px;">${s.summary}</p>
+
+        <div class="section-box target-box">
+          <h4>🎯 Main Target & Why This Step Matters</h4>
+          <p>${s.target}</p>
+        </div>
+
+        <div class="section-box">
+          <h4>🏬 Stockroom's Ask (Client Requirement)</h4>
+          <p>${s.ask}</p>
+        </div>
+
+        <div class="section-box">
+          <h4>🧠 Key Concepts Explained</h4>
+          <ul>${s.concepts.map((c) => `<li>${c}</li>`).join("")}</ul>
+        </div>
+
+        <div class="section-box">
+          <h4>🛠️ What You Will Build (Technical Requirements)</h4>
+          <ul>${s.build.map((b) => `<li>${b}</li>`).join("")}</ul>
+        </div>
+
+        <div class="section-box">
+          <h4>📋 Step-by-Step: What To Do</h4>
+          <ol>${s.actions.map((a) => `<li>${a}</li>`).join("")}</ol>
+        </div>
+
+        <div class="section-box">
+          <h4>✅ Submission & Grading Checklist</h4>
+          <ul>${s.checklist.map((c) => `<li>${c}</li>`).join("")}</ul>
+        </div>
+
+        <div class="meta-row">
+          <span class="tag">Worker: ${s.worker}</span>
+          <span class="tag">Git Tag: ${s.tag}</span>
+          <a class="btn" href="${s.file}" target="_blank">📄 Full Markdown Guide (.md)</a>
+          <button class="btn btn-primary" id="modalToggleBtn">
+            ${isDone ? "✓ Completed (Click to Undo)" : "Mark Step Complete"}
+          </button>
+        </div>
+      `;
+      document.getElementById("modalToggleBtn").onclick = () => {
+        toggleStep(s.num);
+        openModal(s.num);
+      };
+      modalBackdrop.classList.add("open");
+    }
+
+    function toggleStep(num) {
+      if (completed.has(num)) completed.delete(num);
+      else completed.add(num);
+      saveProgress();
+      renderGrid();
+    }
+
+    grid.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        e.stopPropagation();
+        toggleStep(Number(toggleBtn.dataset.toggle));
+        return;
+      }
+      const card = e.target.closest("[data-step]");
+      if (card) openModal(Number(card.dataset.step));
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    filterPills.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-filter]");
+      if (!pill) return;
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeFilter = pill.dataset.filter;
+      renderGrid();
+    });
+
+    modalClose.onclick = () => modalBackdrop.classList.remove("open");
+    modalBackdrop.onclick = (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modalBackdrop.classList.remove("open");
+    });
+
+    themeBtn.onclick = () => {
+      const html = document.documentElement;
+      html.setAttribute("data-theme", html.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    };
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    updateProgressUI();
+    renderGrid();
+  </script>
+</body>
+</html>
+
